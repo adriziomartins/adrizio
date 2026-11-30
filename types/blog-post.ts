@@ -1,5 +1,6 @@
 export interface BlogPostSection {
   title: string
+  table?: { headers: string[]; rows: string[][] }
   paragraphs: string[]
 }
 
@@ -13,5 +14,19 @@ export interface BlogPost {
   readingTime?: string
   publishedAt?: string
   updatedAt?: string
+  seoTitle?: string
+  tags?: string[]
+  contactTitle?: string
+  contactText?: string
+  cover?: {
+    src: string
+    alt: string
+    caption: string
+    author: string
+    source: string
+    license: string
+    licenseUrl: string
+  }
+  sources?: { label: string; url: string }[]
   sections?: BlogPostSection[]
 }

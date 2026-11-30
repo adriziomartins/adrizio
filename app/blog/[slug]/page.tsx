@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BookOpen, Clock3, MessageCircle } from 'lucide-react'
@@ -42,7 +43,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const isPublished = post.status === 'published'
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
+    keywords: post.tags,
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${post.slug}`,
@@ -62,6 +64,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.excerpt,
       url: `/blog/${post.slug}`,
       publishedTime: post.publishedAt,
+      images: post.cover ? [{ url: post.cover.src, alt: post.cover.alt }] : undefined,
       modifiedTime: post.updatedAt,
     },
   }
@@ -190,6 +193,37 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <div className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
             <div className="mx-auto max-w-4xl">
+              {post.publishedAt && (
+                <time dateTime={post.publishedAt} className="mb-6 block text-sm text-zinc-400">
+                  {new Intl.DateTimeFormat('pt-BR', {
+                    dateStyle: 'long',
+                    timeZone: 'America/Fortaleza',
+                  }).format(new Date(post.publishedAt))}
+                </time>
+              )}
+              {post.cover && (
+                <figure className="mb-12">
+                  <Image
+                    src={post.cover.src}
+                    alt={post.cover.alt}
+                    width={960}
+                    height={1280}
+                    sizes="(max-width: 768px) 100vw, 896px"
+                    className="w-full max-h-[34rem] object-contain bg-zinc-900"
+                  />
+                  <figcaption className="mt-3 text-sm text-zinc-400">
+                    {post.cover.caption} Foto:{' '}
+                    <a className="underline" href={post.cover.source}>
+                      {post.cover.author} / Wikimedia Commons
+                    </a>{' '}
+                    —{' '}
+                    <a className="underline" href={post.cover.licenseUrl}>
+                      {post.cover.license}
+                    </a>
+                    .
+                  </figcaption>
+                </figure>
+              )}
               {isPublished && post.sections?.length ? (
                 <div className="space-y-14">
                   {post.sections.map((section) => (
@@ -205,6 +239,34 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                           </p>
                         ))}
                       </div>
+                      {section.table && (
+                        <table className="mt-6 w-full text-left text-sm text-zinc-300">
+                          <thead>
+                            <tr>
+                              {section.table.headers.map((header) => (
+                                <th
+                                  className="border-b border-white/20 p-3"
+                                  scope="col"
+                                  key={header}
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {section.table.rows.map((row) => (
+                              <tr key={row[0]}>
+                                {row.map((value, index) => (
+                                  <td className="border-b border-white/10 p-3" key={index}>
+                                    {value}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
                     </section>
                   ))}
                 </div>
@@ -230,16 +292,31 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
               )}
 
+              {post.sources && (
+                <section className="mt-12">
+                  <h2 className="text-2xl font-semibold text-white">Fontes</h2>
+                  <ul className="mt-4 space-y-2">
+                    {post.sources.map((source) => (
+                      <li key={source.url}>
+                        <a className="text-zinc-300 underline" href={source.url}>
+                          {source.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               <aside className="mt-16 rounded-3xl border border-[#D4AF37]/25 bg-[#D4AF37]/5 p-8">
                 <MessageCircle className="size-6 text-[#D4AF37]" aria-hidden="true" />
 
                 <h2 className="mt-5 text-2xl font-semibold text-white">
-                  Precisa analisar uma situação específica?
+                  {post.contactTitle ?? 'Precisa analisar uma situação específica?'}
                 </h2>
 
                 <p className="mt-4 text-sm leading-7 text-zinc-400">
-                  Os conteúdos são informativos. Para conversar sobre compra, locação, investimento
-                  ou avaliação de imóvel, escolha o atendimento adequado.
+                  {post.contactText ??
+                    'Os conteúdos são informativos. Para conversar sobre compra, locação, investimento ou avaliação de imóvel, escolha o atendimento adequado.'}
                 </p>
 
                 <TrackedInternalLink
