@@ -1,14 +1,17 @@
 import type { Metadata } from 'next'
-import { Building2, CalendarDays, ArrowRight } from 'lucide-react'
+import { Building2, KeyRound, ArrowRight } from 'lucide-react'
 
 import { TrackedInternalLink } from '@/components/analytics/tracked-internal-link'
+import { TrackedWhatsAppLink } from '@/components/analytics/tracked-whatsapp-link'
 
 import { Footer } from '@/components/layout/footer'
 import { Navbar } from '@/components/layout/navbar'
+import { WHATSAPP_NUMBER } from '@/lib/contact'
 
 export const metadata: Metadata = {
   title: 'Alugar imóvel na Orla de Fortaleza',
-  description: 'Escolha entre locação de longa temporada ou curta temporada na Orla de Fortaleza.',
+  description:
+    'Encontre imóveis para longa temporada ou disponibilize seu imóvel para locação na Orla de Fortaleza.',
   alternates: {
     canonical: '/alugar',
   },
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
 
 const rentalJourneys = [
   {
-    title: 'Longa temporada',
+    title: 'Quero alugar um imóvel',
     eyebrow: 'Moradia residencial',
     description:
       'Imóveis para contratos residenciais, mudanças, moradia contínua e locações convencionais.',
@@ -27,15 +30,17 @@ const rentalJourneys = [
     icon: Building2,
   },
   {
-    title: 'Curta temporada',
-    eyebrow: 'Estadia e hospedagem',
+    title: 'Quero disponibilizar meu imóvel',
+    eyebrow: 'Para proprietários',
     description:
-      'Apartamentos para férias, eventos, viagens corporativas, finais de semana e estadias temporárias.',
-    href: '/alugar/curta-temporada',
-    eventName: 'rent_lead',
+      'Conte com nosso atendimento para divulgar seu imóvel e encontrar interessados em locação de longa temporada.',
+    href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      'Olá, Adrizio. Vim pelo site ADRIZIO e gostaria de disponibilizar meu imóvel para locação de longa temporada.',
+    )}`,
+    eventName: 'whatsapp_click',
     contactIntent: 'rent',
-    cta: 'Consultar estadias',
-    icon: CalendarDays,
+    cta: 'Anunciar meu imóvel',
+    icon: KeyRound,
   },
 ] as const
 
@@ -68,12 +73,12 @@ export default function RentPage() {
               </div>
 
               <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Como você pretende alugar?
+                Alugue ou disponibilize seu imóvel
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
-                Escolha a modalidade adequada ao seu objetivo. Locação residencial e hospedagem
-                possuem processos, critérios e necessidades diferentes.
+                Encontre um imóvel para morar ou conte com nosso atendimento para disponibilizar
+                seu imóvel para locação de longa temporada.
               </p>
             </div>
           </div>
@@ -103,19 +108,34 @@ export default function RentPage() {
                     {journey.description}
                   </p>
 
-                  <TrackedInternalLink
-                    href={journey.href}
-                    eventName={journey.eventName}
-                    contactIntent={journey.contactIntent}
-                    sourcePage="rent"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-                  >
-                    {journey.cta}
-                    <ArrowRight
-                      className="size-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </TrackedInternalLink>
+                  {journey.eventName === 'whatsapp_click' ? (
+                    <TrackedWhatsAppLink
+                      href={journey.href}
+                      contactIntent={journey.contactIntent}
+                      sourcePage="rent"
+                      className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                    >
+                      {journey.cta}
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </TrackedWhatsAppLink>
+                  ) : (
+                    <TrackedInternalLink
+                      href={journey.href}
+                      eventName={journey.eventName}
+                      contactIntent={journey.contactIntent}
+                      sourcePage="rent"
+                      className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#D4AF37] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                    >
+                      {journey.cta}
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </TrackedInternalLink>
+                  )}
                 </article>
               )
             })}
