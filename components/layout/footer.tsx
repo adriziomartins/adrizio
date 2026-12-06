@@ -15,7 +15,7 @@ const propertyLinks = [
   },
   {
     label: 'Reservas',
-    href: '/reservas',
+    href: 'https://beiramarreservas.com.br',
   },
   {
     label: 'Avaliar imóvel',
