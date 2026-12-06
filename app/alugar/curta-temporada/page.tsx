@@ -1,5 +1,5 @@
 import { permanentRedirect } from 'next/navigation'
 
 export default function LegacyShortStayPage() {
-  permanentRedirect('/reservas')
+  permanentRedirect('https://beiramarreservas.com.br')
 }
