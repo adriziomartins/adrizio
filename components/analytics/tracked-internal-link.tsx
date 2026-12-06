@@ -45,7 +45,7 @@ function resolveSourcePage(pathname: string): SourcePage {
   if (pathname === '/comprar') return 'buy'
   if (pathname === '/alugar') return 'rent'
   if (pathname === '/alugar/longa-temporada') return 'long-term-rent'
-  if (pathname === '/alugar/curta-temporada') return 'short-term-rent'
+  if (pathname === '/reservas' || pathname === '/alugar/curta-temporada') return 'short-term-rent'
   if (pathname === '/investir') return 'investment'
   if (pathname === '/contato') return 'contact'
   if (pathname === '/sobre') return 'about'
