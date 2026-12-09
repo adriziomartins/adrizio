@@ -40,8 +40,8 @@ export default function FinancingPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400">
-              Entenda os primeiros passos para planejar a compra do seu imóvel. Considere o valor
-              da entrada, a renda disponível, o prazo e os custos da operação.
+              Entenda os primeiros passos para planejar a compra do seu imóvel. Considere o valor da
+              entrada, a renda disponível, o prazo e os custos da operação.
             </p>
 
             <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">

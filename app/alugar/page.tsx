@@ -77,8 +77,8 @@ export default function RentPage() {
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400 sm:text-lg">
-                Encontre um imóvel para morar ou conte com nosso atendimento para disponibilizar
-                seu imóvel para locação de longa temporada.
+                Encontre um imóvel para morar ou conte com nosso atendimento para disponibilizar seu
+                imóvel para locação de longa temporada.
               </p>
             </div>
           </div>
