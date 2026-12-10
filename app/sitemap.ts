@@ -63,14 +63,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/alugar/curta-temporada`,
-      changeFrequency: 'daily',
-      priority: 0.8,
-    },
-    {
       url: `${siteUrl}/bairros`,
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/financiamento`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
       url: `${siteUrl}/sobre`,

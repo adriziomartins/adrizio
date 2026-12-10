@@ -14,8 +14,16 @@ const propertyLinks = [
     href: '/investir',
   },
   {
+    label: 'Reservas',
+    href: 'https://beiramarreservas.com.br',
+  },
+  {
     label: 'Avaliar imóvel',
     href: '/#avaliar',
+  },
+  {
+    label: 'Financiar',
+    href: '/financiamento',
   },
 ]
 
