@@ -10,6 +10,7 @@ export type SourcePage =
   | 'long-term-rent'
   | 'short-term-rent'
   | 'investment'
+  | 'financing'
   | 'neighborhood'
   | 'contact'
   | 'about'

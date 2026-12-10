@@ -145,6 +145,7 @@ Esses eventos representam ações explícitas do visitante. O simples acesso às
 - `long-term-rent`
 - `short-term-rent`
 - `investment`
+- `financing`
 - `neighborhood`
 - `contact`
 - `about`

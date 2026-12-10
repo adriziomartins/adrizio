@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import type { MouseEventHandler, ReactNode } from 'react'
 
 import { trackAnalyticsEvent } from '@/lib/analytics'
+import { resolveSourcePage } from '@/lib/analytics-source-page'
 import type { ContactIntent, SourcePage } from '@/types/analytics'
 
 type InternalJourneyEvent =
@@ -36,24 +37,6 @@ type TrackedInternalLinkProps = InternalJourneyEvent & {
   ariaLabel?: string
   sourcePage?: SourcePage
   onClick?: MouseEventHandler<HTMLAnchorElement>
-}
-
-function resolveSourcePage(pathname: string): SourcePage {
-  if (pathname === '/') return 'home'
-  if (pathname === '/imoveis') return 'properties'
-  if (pathname.startsWith('/imoveis/')) return 'property-details'
-  if (pathname === '/comprar') return 'buy'
-  if (pathname === '/alugar') return 'rent'
-  if (pathname === '/alugar/longa-temporada') return 'long-term-rent'
-  if (pathname === '/reservas' || pathname === '/alugar/curta-temporada') return 'short-term-rent'
-  if (pathname === '/investir') return 'investment'
-  if (pathname === '/contato') return 'contact'
-  if (pathname === '/sobre') return 'about'
-  if (pathname === '/blog') return 'blog'
-  if (pathname.startsWith('/blog/')) return 'blog-post'
-  if (pathname.startsWith('/bairros/')) return 'neighborhood'
-
-  return 'home'
 }
 
 export function TrackedInternalLink({
