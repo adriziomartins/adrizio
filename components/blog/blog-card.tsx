@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, BookOpen, Clock3 } from 'lucide-react'
 
@@ -13,9 +14,36 @@ export function BlogCard({ post }: BlogCardProps) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30">
       <div className="relative flex min-h-48 items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.15),transparent_38%),linear-gradient(to_bottom_right,#27272a,#09090b)]">
-        <BookOpen className="size-12 text-[#D4AF37]/70" aria-hidden="true" />
+        {post.cover ? (
+          <>
+            <Link
+              href={`/blog/${post.slug}`}
+              aria-label={post.title}
+              className="relative block aspect-video w-full self-stretch focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            >
+              <Image
+                src={post.cover.src}
+                alt={post.cover.alt}
+                fill
+                sizes="(min-width: 1344px) 411px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+              />
+            </Link>
+            <span className="absolute bottom-2 right-2 rounded bg-black/70 px-2 py-1 text-[11px] text-white">
+              <a href={post.cover.source} className="hover:underline">
+                Foto: {post.cover.author}
+              </a>
+              {' · '}
+              <a href={post.cover.licenseUrl} className="hover:underline">
+                {post.cover.license}
+              </a>
+            </span>
+          </>
+        ) : (
+          <BookOpen className="size-12 text-[#D4AF37]/70" aria-hidden="true" />
+        )}
 
-        <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-xs font-medium text-zinc-300 backdrop-blur">
+        <span className="pointer-events-none absolute left-5 top-5 rounded-full border border-white/10 bg-black/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">
           {post.category}
         </span>
 
