@@ -214,7 +214,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <figcaption className="mt-3 text-sm text-zinc-400">
                     {post.cover.caption} Foto:{' '}
                     <a className="underline" href={post.cover.source}>
-                      {post.cover.author} / Wikimedia Commons
+                      {post.cover.author} / {post.cover.provider ?? 'Wikimedia Commons'}
                     </a>{' '}
                     —{' '}
                     <a className="underline" href={post.cover.licenseUrl}>
