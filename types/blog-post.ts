@@ -22,6 +22,7 @@ export interface BlogPost {
     src: string
     alt: string
     caption: string
+    provider?: string
     author: string
     source: string
     license: string

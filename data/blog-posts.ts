@@ -2,6 +2,83 @@ import type { BlogPost } from '@/types/blog-post'
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 'aluguel-fortaleza-novembro-2026',
+    slug: 'aluguel-fortaleza-novembro-2026',
+    category: 'Mercado imobiliário',
+    title:
+      'Aluguel anunciado recua em Fortaleza: o que isso significa para quem procura um imóvel?',
+    seoTitle: 'Aluguel em Fortaleza recua: entenda os dados de novembro',
+    excerpt:
+      'Os preços pedidos caíram 0,39% em novembro de 2026. Em 12 meses, a alta foi de 15,17%. Veja como comparar propostas no Meireles e no Mucuripe.',
+    tags: ['Fortaleza', 'aluguel residencial', 'Meireles', 'Mucuripe', 'imóveis na orla'],
+    status: 'published',
+    publishedAt: '2026-12-24T15:40:00-03:00',
+    readingTime: '3 min de leitura',
+    cover: {
+      src: '/images/blog/fortaleza-mario-gogh.jpg',
+      alt: 'Vista aérea das ondas chegando à faixa de areia em Fortaleza.',
+      caption: 'Orla de Fortaleza, Ceará. Fotografia publicada em julho de 2026.',
+      author: 'Mario Gogh',
+      provider: 'Unsplash',
+      source:
+        'https://unsplash.com/photos/aerial-view-of-ocean-waves-breaking-on-a-sandy-beach--GUO4PBZimE',
+      license: 'Licença Unsplash',
+      licenseUrl: 'https://unsplash.com/license',
+    },
+    sections: [
+      {
+        title: 'Como usar a média de Fortaleza na negociação',
+        paragraphs: [
+          'Em novembro, o aluguel anunciado em Fortaleza ficou, em média, em R$ 42,68 por m² ao mês, segundo o Índice FipeZAP de Locação Residencial. Para quem está de mudança, a queda de 0,39% em relação a outubro pode abrir uma conversa sobre o preço. Mas como saber se a proposta que você recebeu está competitiva?',
+          'O primeiro passo é procurar apartamentos parecidos na mesma região. O FipeZAP acompanha os valores pedidos nos anúncios de apartamentos prontos. O preço acertado entre proprietário e inquilino pode ser diferente.',
+        ],
+      },
+      {
+        title: 'Quanto custa alugar no Meireles e no Mucuripe?',
+        paragraphs: [
+          'Nos dois bairros, o valor médio anunciado por metro quadrado ficou acima da média de Fortaleza. Os dados por bairro mostram a variação em 12 meses. Para saber se houve queda em novembro em cada um deles, seria preciso comparar os resultados locais de outubro e novembro.',
+        ],
+        table: {
+          headers: ['Bairro', 'Aluguel mensal por m²', 'Variação em 12 meses'],
+          rows: [
+            ['Mucuripe', 'R$ 59,60', '+17,8%'],
+            ['Meireles', 'R$ 53,30', '+9,6%'],
+          ],
+        },
+      },
+      {
+        title: 'O que a diferença representa em 60 m²',
+        paragraphs: [
+          'Para ter uma ideia da diferença, imagine um apartamento de 60 m². Aplicando as médias de novembro, o aluguel seria de R$ 3.576 no Mucuripe e de R$ 3.198 no Meireles. A diferença de R$ 378 por mês pode desaparecer quando entram na conta o condomínio e o IPTU.',
+        ],
+      },
+      {
+        title: 'O que comparar antes de fazer uma proposta',
+        paragraphs: [
+          'Peça o valor do aluguel, a cota mensal do condomínio, a parcela do IPTU e as demais despesas previstas. Confira também o que a cota já inclui, como água ou gás, para evitar contar a mesma despesa duas vezes.',
+          'Depois, compare a quantidade de quartos e vagas, a mobília e o estado de conservação. Mesmo dentro de um edifício, o andar, a ventilação e a vista podem explicar parte da diferença entre dois anúncios.',
+          'Se encontrar uma unidade semelhante por um valor menor, leve esse anúncio para a negociação e explique o que os dois apartamentos têm em comum. Essa comparação dá ao proprietário uma referência concreta para avaliar sua proposta.',
+        ],
+      },
+      {
+        title: 'E para quem procura uma estadia ou quer investir?',
+        paragraphs: [
+          'O índice acompanha o aluguel residencial mensal. Para uma estadia de temporada, peça o preço total para as mesmas datas e o mesmo número de hóspedes. Confira a taxa de limpeza, a cobrança de energia, os horários de entrada e saída e as condições de cancelamento.',
+          'Se pretende comprar para alugar, verifique as regras do condomínio e estime as despesas que ficarão a seu cargo. Na locação residencial, considere os meses em que o imóvel pode ficar vazio. Para a temporada, avalie as diárias e as noites efetivamente reservadas em diferentes épocas do ano.',
+        ],
+      },
+    ],
+    contactTitle: 'Quer comparar opções na orla de Fortaleza?',
+    contactText:
+      'Conte ao Adrizio quais bairros você prefere e quanto pretende gastar por mês, já com as despesas. Se procura uma estadia, informe as datas e o número de hóspedes.',
+    sources: [
+      {
+        label: 'Fipe e Grupo OLX · Índice FipeZAP de Locação Residencial, novembro de 2026, p. 25',
+        url: 'https://downloads.fipe.org.br/indices/fipezap/fipezap-202611-residencial-locacao.pdf#page=25',
+      },
+    ],
+  },
+  {
     id: 'orla-alta-temporada-2026',
     slug: 'imoveis-novos-orla-fortaleza-alta-temporada-2026',
     category: 'Mercado imobiliário',
